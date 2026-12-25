@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>AKSHAY · Particle Portrait</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    body { touch-action: none; -webkit-user-select: none; user-select: none; cursor: crosshair; }
+    #stage { position: fixed; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+    #stage canvas { display: block; width: 100%; height: 100%; }
+    body.ready #stage { opacity: 1; }
+    noscript, .fallback { color: #777; font: 14px/1.5 system-ui, sans-serif; position: fixed; inset: 0; display: grid; place-items: center; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+  <noscript>This piece needs JavaScript and WebGL.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
