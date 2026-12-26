@@ -44,3 +44,7 @@ http://localhost:5179/?name=PRIYA&img=assets/priya.png
 | `src/main.js` | Scene, timeline, camera, post-processing (trails → bloom → grade) |
 
 The only dependency is Three.js r170, loaded from jsDelivr via an import map.
+
+## Also in this repo
+
+- [jai-shri-ram/](jai-shri-ram/): "जय श्री राम" written 10,800 times until the words become Hanuman ji (9:16 reel). Live at https://techakshay.github.io/particle-portrait/jai-shri-ram/

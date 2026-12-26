@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <title>जय श्री राम 🙏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <section class="art" id="art">
+      <canvas id="gl"></canvas>
+
+      <div class="hud hud-l">
+        <div id="fname"></div>
+        <div id="handle"></div>
+        <div id="count">words 1 · mala 0</div>
+      </div>
+      <div class="hud hud-r">
+        <div><span class="rec">●</span> <span id="mode">ZOOM</span> × 1 naam</div>
+        <div id="zoom">zoom 1.0×</div>
+      </div>
+
+      <div class="whisper" id="whisper"></div>
+      <div class="pills" id="pills"></div>
+
+      <div class="end" id="end">
+        <div class="end-title" id="endTitle"></div>
+        <div class="end-line" id="endLine"></div>
+      </div>
+
+      <nav class="rail" id="rail"></nav>
+      <div class="progress"><i id="prog"></i></div>
+    </section>
+
+    <section class="caption">
+      <p id="cap1"></p>
+      <p id="cap2"></p>
+    </section>
+
+    <section class="editor">
+      <header>
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="ttl" id="edTitle"></span>
+      </header>
+      <pre id="code"></pre>
+      <footer>
+        <span class="live">● live</span>
+        <span id="ln">Ln 1, Col 1</span>
+        <span>UTF-8</span>
+        <span>JS</span>
+        <span class="grow"></span>
+        <span id="edHandle"></span>
+      </footer>
+    </section>
+
+    <div class="marquee"><div class="track" id="marquee"></div></div>
+  </main>
+  <noscript>This piece needs JavaScript and WebGL.</noscript>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
