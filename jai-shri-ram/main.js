@@ -7,6 +7,7 @@ import { CONFIG } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
+const RENDER = q.has('render');
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const k = (a, b, t) => clamp01((t - a) / (b - a));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -121,7 +122,7 @@ const heroWord = words.find((w) => w.hero) || words[Math.floor(N / 2)];
 
 // ── Renderer ──────────────────────────────────────────────────
 const canvas = $('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: RENDER });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.setClearColor(0x000000, 1);
 const scene = new THREE.Scene();
@@ -326,14 +327,10 @@ addEventListener('keydown', (e) => { if (e.key === 'r' || e.key === 'R' || e.key
 const fmtZoom = (z) => `zoom ${z.toFixed(1)}×`;
 const v3 = new THREE.Vector3();
 
-document.body.classList.add('ready');
-renderer.setAnimationLoop(() => {
-  const dt = Math.min(clock.getDelta(), 1 / 20);
-  const time = clock.elapsedTime;
-  T += dt;
+function drawFrame(time) {
   U.uTime.value = time;
 
-  let master = k(0, 0.8, T);
+  let master = RENDER ? 1 : k(0, 0.8, T);
   if (restartAt >= 0) {
     const f = (time - restartAt) / 0.6;
     master *= Math.max(0, 1 - f);
@@ -372,13 +369,36 @@ renderer.setAnimationLoop(() => {
     const local = T - T_FULL - p.chapter * CH;
     const on = local > 1.35 && local < CH - 0.15;
     p.el.classList.toggle('on', on);
-    if (on || p.el.style.opacity !== '') {
-      v3.set(p.w.x, p.w.y, 0).project(camera);
-      p.el.style.left = `${((v3.x + 1) / 2) * 100}%`;
-      p.el.style.top = `${((1 - v3.y) / 2) * 100}%`;
-    }
+    v3.set(p.w.x, p.w.y, 0).project(camera);
+    p.el.style.left = `${((v3.x + 1) / 2) * 100}%`;
+    p.el.style.top = `${((1 - v3.y) / 2) * 100}%`;
   }
 
   renderCode(T);
   composer.render();
-});
+}
+
+if (RENDER) document.body.classList.add('render');
+document.body.classList.add('ready');
+if (RENDER) {
+  // Frame-by-frame export: the recorder calls __frame(t) for each video frame.
+  // CSS fades/animations are paused and seeked to the same clock.
+  const animStart = new WeakMap();
+  window.__frame = (t) => {
+    T = t;
+    drawFrame(t);
+    for (const a of document.getAnimations()) {
+      if (!animStart.has(a)) { animStart.set(a, t); a.pause(); }
+      a.currentTime = (t - animStart.get(a)) * 1000;
+    }
+    return true;
+  };
+  window.__duration = T_END + 4.5;
+  window.__ready = true;
+} else {
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 1 / 20);
+    T += dt;
+    drawFrame(clock.elapsedTime);
+  });
+}

@@ -29,6 +29,7 @@ body { -webkit-user-select: none; user-select: none; touch-action: manipulation;
   transition: opacity 1.2s ease;
 }
 body.ready .stage { opacity: 1; }
+body.render .stage { transition: none; }
 
 /* ── art ─────────────────────────────────────────────── */
 .art { position: relative; flex: 0 0 56%; overflow: hidden; background: #000; }

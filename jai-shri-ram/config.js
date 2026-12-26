@@ -16,7 +16,7 @@ export const CONFIG = {
   // 108 × 100 — a hundred rounds of the mala.
   words: 10800,
 
-  handle: '@techakshay',
+  handle: '@akshaytechlab',
   fileName: 'JAI_SHRI_RAM.txt',
 
   caption: {

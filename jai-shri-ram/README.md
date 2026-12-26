@@ -18,9 +18,16 @@ python3 -m http.server 5179
 
 Open http://localhost:5179/jai-shri-ram/
 
-## Record it as a reel
+## Export the video
 
-Open it on a phone, or in a desktop browser window (it shows as a centred 9:16 column), and screen-record.
+With the local server running:
+
+```bash
+node jai-shri-ram/tools/record.mjs exports/jai-shri-ram-reel.mp4
+```
+
+This renders a 1080×1920, 30 fps MP4 frame by frame with headless Chrome and ffmpeg, about a minute on a recent Mac.
+You can also just screen-record the page on a phone.
 Tap/click or press `R` to replay, and add `?loop` to restart automatically.
 
 ## Customise
